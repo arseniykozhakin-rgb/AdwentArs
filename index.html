@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Волшебная ёлка адвент 🎄</title>
+<title>Волшебная ёлка Адвент 🎄</title>
 
 <style>
 * {
@@ -19,11 +19,9 @@ body {
   color: white;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 35%, #1b5145 0%, transparent 60%),
-    linear-gradient(180deg, #061b2b, #102e31 65%, #071b25);
+    radial-gradient(ellipse at 50% 35%, #1b5145, transparent 65%),
+    linear-gradient(180deg, #061b2b, #123c38 70%, #071b25);
 }
-
-/* Звёзды на фоне */
 
 body::before {
   content: "";
@@ -34,89 +32,114 @@ body::before {
     radial-gradient(white 1px, transparent 1px),
     radial-gradient(#b9d9e9 1px, transparent 1px);
   background-size: 85px 85px, 125px 125px;
-  background-position: 10px 10px, 45px 35px;
-  opacity: .35;
+  opacity: .3;
   z-index: 0;
 }
 
-/* Заголовок */
+/* ЗАГОЛОВОК */
 
 header {
   position: relative;
   z-index: 2;
-  padding: 25px 12px 5px;
+  padding: 25px 10px 5px;
 }
 
 h1 {
-  font-size: clamp(35px, 7vw, 65px);
+  font-size: clamp(34px, 7vw, 65px);
   color: #fff4cf;
   margin: 10px 0;
-  text-shadow:
-    0 0 8px white,
-    0 0 18px #d4eaff,
-    0 0 35px #a9d5ff;
+  text-shadow: 0 0 10px white, 0 0 30px #b9dfff;
 }
 
 .subtitle {
+  font-size: 17px;
   color: #e6edeb;
-  font-size: 18px;
 }
 
-/* Обратный отсчёт */
+/* РАМКА ТАЙМЕРА */
 
 .countdown {
   position: relative;
-  display: inline-block;
-  margin: 20px 10px 15px;
-  padding: 20px 30px;
-  border: 1px solid #ffffff55;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #ffffff20, #ffffff08);
-  box-shadow: 0 0 25px #a9dfff25;
-  overflow: hidden;
+  display: block;
+  width: min(90%, 450px);
+  margin: 35px auto 30px;
+  padding: 30px 15px;
+  border: 2px solid #d8eaff;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #153e50, #092936);
+  box-shadow:
+    0 0 15px #b9eaff70,
+    inset 0 0 20px #ffffff15;
+  overflow: visible;
 }
 
+/* Сугроб сверху */
+
 .countdown::before {
-  content: "❄  ❄  ❄  ❄  ❄";
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  color: white;
-  letter-spacing: 15px;
-  opacity: .8;
-  font-size: 13px;
+  top: -15px;
+  left: -8px;
+  right: -8px;
+  height: 35px;
+  background:
+    radial-gradient(ellipse at 20% 100%, white 0 38%, transparent 40%),
+    radial-gradient(ellipse at 55% 100%, #edf8ff 0 48%, transparent 50%),
+    radial-gradient(ellipse at 85% 100%, white 0 40%, transparent 42%);
+  filter: drop-shadow(0 3px 4px #9fc9dd);
+  z-index: 3;
+}
+
+/* Сугроб снизу */
+
+.countdown::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: -8px;
+  right: -8px;
+  height: 35px;
+  background:
+    radial-gradient(ellipse at 20% 0%, #e9f7ff 0 40%, transparent 42%),
+    radial-gradient(ellipse at 60% 0%, white 0 48%, transparent 50%),
+    radial-gradient(ellipse at 90% 0%, #eaf7ff 0 40%, transparent 42%);
+  filter: drop-shadow(0 -3px 4px #9fc9dd);
+  z-index: 3;
 }
 
 .countdown-title {
   font-size: 20px;
   color: #fff4d1;
   text-shadow: 0 0 10px white;
-  margin: 10px 0;
+  margin: 5px 0 15px;
 }
 
 #timer {
-  font-size: clamp(18px, 4vw, 27px);
-  color: #ffffff;
+  font-size: clamp(19px, 4vw, 28px);
+  color: white;
   font-weight: bold;
   text-shadow: 0 0 12px #b7e7ff;
+  position: relative;
+  z-index: 4;
 }
 
 .timer-label {
-  font-size: 12px;
+  font-size: 11px;
   color: #d4e8f2;
-  margin-top: 7px;
+  margin-top: 10px;
 }
 
-/* Счётчик заданий */
+/* СЧЁТЧИК */
 
 .counter {
+  position: relative;
+  z-index: 2;
   color: #ffe7a8;
   font-size: 18px;
-  margin: 20px;
+  margin: 25px 10px;
 }
 
-/* Ёлка */
+/* ЁЛКА */
 
 .tree {
   position: relative;
@@ -126,7 +149,7 @@ h1 {
   z-index: 2;
 }
 
-/* Пушистые ветви */
+/* ВЕТКИ */
 
 .branch {
   position: absolute;
@@ -136,12 +159,12 @@ h1 {
   background:
     repeating-linear-gradient(
       175deg,
-      transparent 0px,
-      transparent 13px,
+      transparent 0 13px,
       #ffffff12 14px,
       transparent 17px
     ),
-    linear-gradient(100deg,
+    linear-gradient(
+      100deg,
       #073b25,
       #16804a 35%,
       #25975b 50%,
@@ -149,18 +172,6 @@ h1 {
       #06351f
     );
   filter: drop-shadow(0 8px 8px #0008);
-}
-
-.branch::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      20deg,
-      transparent 0 18px,
-      #ffffff0c 19px 21px
-    );
 }
 
 .branch.one {
@@ -193,20 +204,7 @@ h1 {
   height: 210px;
 }
 
-/* Снежок на ветвях */
-
-.snow-patch {
-  position: absolute;
-  z-index: 3;
-  height: 7px;
-  background: linear-gradient(90deg, #c8e8f1, white, #d4edf7);
-  border-radius: 50%;
-  box-shadow: 0 0 8px white;
-  transform: rotate(-8deg);
-  pointer-events: none;
-}
-
-/* Звезда */
+/* ЗВЕЗДА */
 
 .star {
   position: absolute;
@@ -216,19 +214,15 @@ h1 {
   transform: translateX(-50%);
   font-size: 75px;
   color: #ffdc68;
-  text-shadow:
-    0 0 10px white,
-    0 0 25px gold,
-    0 0 50px #ffbb24;
+  text-shadow: 0 0 10px white, 0 0 30px gold;
   animation: starGlow 2s infinite alternate;
 }
 
 @keyframes starGlow {
-  from { filter: brightness(.8); }
-  to { filter: brightness(1.4); }
+  to { filter: brightness(1.5); }
 }
 
-/* Ствол */
+/* СТВОЛ */
 
 .trunk {
   position: absolute;
@@ -238,21 +232,44 @@ h1 {
   width: 75px;
   height: 105px;
   border-radius: 5px;
-  background: linear-gradient(
-    90deg,
-    #4c2919,
-    #99603a,
-    #704022,
-    #3f2519
-  );
-  box-shadow: 0 5px 15px #0008;
+  background: linear-gradient(90deg, #4c2919, #99603a, #704022, #3f2519);
 }
 
-/* Игрушки */
+/* СНЕГ НА ВЕТКАХ */
+
+.snow-patch {
+  position: absolute;
+  z-index: 4;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #c8e8f1, white);
+  box-shadow: 0 0 8px white;
+  pointer-events: none;
+}
+
+/* ШАРИКИ И ПОДВЕСКИ */
+
+.hanging {
+  position: absolute;
+  z-index: 15;
+  width: 42px;
+  height: 53px;
+}
+
+.string {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  height: 14px;
+  width: 1px;
+  background: #e9d9a8;
+}
 
 .ornament {
   position: absolute;
-  z-index: 15;
+  left: 50%;
+  top: 5px;
+  transform: translateX(-50%);
   width: 39px;
   height: 39px;
   border: 2px solid #ffffffb0;
@@ -262,7 +279,6 @@ h1 {
   font-family: Georgia, serif;
   font-size: 14px;
   font-weight: bold;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -279,7 +295,6 @@ h1 {
   content: "";
   position: absolute;
   top: -6px;
-  left: 14px;
   width: 9px;
   height: 6px;
   background: #e7d4a0;
@@ -287,7 +302,7 @@ h1 {
 }
 
 .ornament:hover:not(:disabled) {
-  transform: scale(1.22);
+  transform: translateX(-50%) scale(1.2);
   filter: brightness(1.35);
 }
 
@@ -316,12 +331,11 @@ h1 {
   content: "✓";
   font-size: 21px;
   color: white;
-  text-shadow: 0 0 5px gold;
 }
 
 .ornament:disabled {
   cursor: not-allowed;
-  filter: grayscale(.5) brightness(.65);
+  filter: grayscale(.5) brightness(.6);
 }
 
 .ornament:disabled::after {
@@ -330,12 +344,12 @@ h1 {
   font-size: 13px;
 }
 
-/* Окно задания */
+/* ОКНО ЗАДАНИЯ */
 
 .modal {
   display: none;
   position: fixed;
-  z-index: 100;
+  z-index: 1000;
   inset: 0;
   background: #00101dcc;
   align-items: center;
@@ -357,7 +371,7 @@ h1 {
 
 @keyframes appear {
   from {
-    transform: scale(.7) translateY(30px);
+    transform: scale(.7);
     opacity: 0;
   }
   to {
@@ -388,18 +402,18 @@ h1 {
 }
 
 .modal-content button:hover {
-  background: #238b59;
+  filter: brightness(1.15);
 }
 
 .modal-content .close {
   background: #a34b4b;
 }
 
-/* Снежинки при открытии */
+/* СНЕЖИНКИ ПРИ ОТКРЫТИИ */
 
 .burst {
   position: fixed;
-  z-index: 200;
+  z-index: 2000;
   pointer-events: none;
   font-size: 20px;
   animation: burstSnow 1.5s ease-out forwards;
@@ -408,17 +422,15 @@ h1 {
 @keyframes burstSnow {
   0% {
     opacity: 1;
-    transform: translate(0, 0) scale(.5) rotate(0);
+    transform: translate(0, 0) scale(.5);
   }
   100% {
     opacity: 0;
-    transform:
-      translate(var(--dx), var(--dy))
-      scale(1.5) rotate(300deg);
+    transform: translate(var(--dx), var(--dy)) scale(1.5) rotate(300deg);
   }
 }
 
-/* Постоянный снег */
+/* ПАДАЮЩИЙ СНЕГ */
 
 .falling-snow {
   position: fixed;
@@ -441,10 +453,9 @@ h1 {
   z-index: 2;
   padding: 20px;
   color: #e9dfc4;
-  font-size: 16px;
 }
 
-@media (max-width: 450px) {
+@media(max-width: 450px) {
   .tree {
     height: 610px;
   }
@@ -479,7 +490,7 @@ h1 {
   <h1>🎄 Ёлка Адвент 🎄</h1>
 
   <p class="subtitle">
-    Открой окошко и найди своё новогоднее чудо!
+    Открой шарик и найди своё новогоднее чудо!
   </p>
 
   <div class="countdown">
@@ -499,7 +510,7 @@ h1 {
   </div>
 </header>
 
-<div class="tree" id="tree">
+<div class="tree">
 
   <div class="star">★</div>
 
@@ -518,7 +529,7 @@ h1 {
   ❄ Пусть каждый день приносит немного волшебства! ❄
 </p>
 
-<!-- Окно задания -->
+<!-- ОКНО ЗАДАНИЯ -->
 
 <div class="modal" id="modal">
   <div class="modal-content">
@@ -527,12 +538,12 @@ h1 {
 
     <div class="task" id="taskText"></div>
 
-    <button id="completeBtn" onclick="completeTask()">
+    <button id="completeBtn">
       ✓ Выполнено!
     </button>
 
-    <button class="close" onclick="closeModal()">
-      Закрыть
+    <button class="close" id="closeBtn">
+      Закрыть ✕
     </button>
 
   </div>
@@ -540,7 +551,7 @@ h1 {
 
 <script>
 
-/* 31 новогоднее задание */
+/* ЗАДАНИЯ */
 
 const tasks = [
   "Напиши три вещи, за которые ты благодарен(на) этому году.",
@@ -572,29 +583,58 @@ const tasks = [
   "Напиши пять своих достижений за год.",
   "Подготовь маленький подарок кому-нибудь.",
   "Вспомни три самых смешных момента года.",
-  "Закажи себе уютный вечер: плед, чай и отдых.",
+  "Устрой уютный вечер с пледом и чаем.",
   "Поздравь всех с наступающим Новым годом! 🎄"
 ];
 
-/* Цвета шариков */
+/* ПОЗИЦИИ ШАРИКОВ
+   Координаты в процентах относительно ёлки.
+   Каждый шарик находится в отдельном месте.
+*/
+
+const positions = [
+  [50, 85],
+  [43, 130],
+  [59, 150],
+  [34, 195],
+  [68, 205],
+  [48, 220],
+  [76, 270],
+  [25, 265],
+  [42, 290],
+  [57, 300],
+  [69, 330],
+  [17, 350],
+  [31, 365],
+  [48, 380],
+  [63, 395],
+  [82, 390],
+  [23, 445],
+  [39, 455],
+  [54, 465],
+  [72, 460],
+  [12, 495],
+  [29, 520],
+  [45, 530],
+  [62, 525],
+  [78, 515],
+  [19, 570],
+  [35, 575],
+  [51, 580],
+  [66, 575],
+  [84, 560],
+  [50, 625]
+];
 
 const colors = ["red", "gold", "blue", "pink"];
 
-/* Расположение 31 шарика */
+const tree = document.querySelector(".tree");
+const container = document.getElementById("ornaments");
+const modal = document.getElementById("modal");
 
-const rows = [
-  { y: 145, x: [34, 42, 50, 58, 66] },
-  { y: 235, x: [22, 33, 44, 56, 67, 78] },
-  { y: 325, x: [13, 25, 37, 50, 63, 75, 87] },
-  { y: 415, x: [8, 22, 36, 50, 64, 78, 92] },
-  { y: 505, x: [18, 31, 44, 56, 69, 82] }
-];
+let currentDay = 0;
 
-const positions = rows.flatMap(row =>
-  row.x.map(x => ({ x, y: row.y }))
-);
-
-/* Дата и доступные шарики */
+/* ТЕКУЩАЯ ДАТА */
 
 function getAvailableDay() {
   const now = new Date();
@@ -605,29 +645,40 @@ function getAvailableDay() {
   return now.getDate();
 }
 
-/* Сохранённые задания */
+/* СОХРАНЕНИЕ */
 
-let completed = JSON.parse(
-  localStorage.getItem("adventCompleted") || "[]"
-);
+let completed = [];
 
-let currentDay = 0;
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("adventCompleted") || "[]"
+  );
 
-/* Создание шариков */
+  if (Array.isArray(saved)) {
+    completed = saved.filter(
+      n => Number.isInteger(n) && n >= 0 && n < 31
+    );
+  }
+} catch {
+  completed = [];
+}
 
-const container = document.getElementById("ornaments");
+/* СОЗДАНИЕ ШАРИКОВ */
 
 tasks.forEach((task, i) => {
 
+  const hanging = document.createElement("div");
+  hanging.className = "hanging";
+
+  hanging.style.left = positions[i][0] + "%";
+  hanging.style.top = positions[i][1] + "px";
+  hanging.style.transform = "translateX(-50%)";
+
+  const string = document.createElement("div");
+  string.className = "string";
+
   const ball = document.createElement("button");
-
-  ball.className =
-    "ornament " + colors[i % colors.length];
-
-  ball.style.left = positions[i].x + "%";
-  ball.style.top = positions[i].y + "px";
-  ball.style.transform = "translateX(-50%)";
-
+  ball.className = "ornament " + colors[i % 4];
   ball.textContent = i + 1;
 
   ball.setAttribute("aria-label", "День " + (i + 1));
@@ -638,21 +689,24 @@ tasks.forEach((task, i) => {
 
   if (i + 1 > getAvailableDay()) {
     ball.disabled = true;
+    ball.title = "Этот шарик откроется " + (i + 1) + " декабря";
   }
 
-  ball.onclick = () => openTask(i, ball);
+  ball.addEventListener("click", () => {
+    openTask(i, ball);
+  });
 
-  container.appendChild(ball);
+  hanging.appendChild(string);
+  hanging.appendChild(ball);
+  container.appendChild(hanging);
 
 });
 
-/* Открытие шарика */
+/* ОТКРЫТИЕ ШАРИКА */
 
 function openTask(index, ball) {
 
-  if (index + 1 > getAvailableDay()) {
-    return;
-  }
+  if (index + 1 > getAvailableDay()) return;
 
   currentDay = index;
 
@@ -662,23 +716,51 @@ function openTask(index, ball) {
   document.getElementById("taskText").textContent =
     tasks[index];
 
-  document.getElementById("modal").style.display = "flex";
-
   document.getElementById("completeBtn").style.display =
     completed.includes(index) ? "none" : "inline-block";
+
+  modal.style.display = "flex";
 
   createSnowBurst(ball);
 }
 
-/* Вылетающие снежинки */
+/* ЗАКРЫТИЕ ОКНА */
+
+function closeModal() {
+  modal.style.display = "none";
+}
+
+/* Кнопка закрытия */
+
+document.getElementById("closeBtn").addEventListener(
+  "click",
+  closeModal
+);
+
+/* Закрытие при нажатии на затемнённый фон */
+
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) {
+    closeModal();
+  }
+});
+
+/* Закрытие клавишей Escape */
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeModal();
+  }
+});
+
+/* СНЕЖИНКИ ИЗ ШАРИКА */
 
 function createSnowBurst(ball) {
 
   const rect = ball.getBoundingClientRect();
-
   const symbols = ["❄", "❅", "✧", "❆"];
 
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 25; i++) {
 
     const snow = document.createElement("span");
 
@@ -687,8 +769,11 @@ function createSnowBurst(ball) {
     snow.textContent =
       symbols[Math.floor(Math.random() * symbols.length)];
 
-    snow.style.left = rect.left + rect.width / 2 + "px";
-    snow.style.top = rect.top + rect.height / 2 + "px";
+    snow.style.left =
+      rect.left + rect.width / 2 + "px";
+
+    snow.style.top =
+      rect.top + rect.height / 2 + "px";
 
     snow.style.setProperty(
       "--dx",
@@ -700,49 +785,46 @@ function createSnowBurst(ball) {
       (Math.random() - .5) * 300 + "px"
     );
 
-    snow.style.animationDelay =
-      Math.random() * .2 + "s";
-
     document.body.appendChild(snow);
 
     setTimeout(() => snow.remove(), 1800);
   }
 }
 
-/* Выполнение задания */
+/* ВЫПОЛНЕНИЕ ЗАДАНИЯ */
 
-function completeTask() {
+document.getElementById("completeBtn").addEventListener(
+  "click",
+  function() {
 
-  if (!completed.includes(currentDay)) {
-    completed.push(currentDay);
+    if (!completed.includes(currentDay)) {
+      completed.push(currentDay);
+    }
+
+    localStorage.setItem(
+      "adventCompleted",
+      JSON.stringify(completed)
+    );
+
+    document.querySelectorAll(".ornament")[currentDay]
+      .classList.add("done");
+
+    this.style.display = "none";
+
+    updateCounter();
   }
+);
 
-  localStorage.setItem(
-    "adventCompleted",
-    JSON.stringify(completed)
-  );
-
-  document.querySelectorAll(".ornament")[currentDay]
-    .classList.add("done");
-
-  document.getElementById("completeBtn").style.display =
-    "none";
-
-  updateCounter();
-}
-
-/* Счётчик */
+/* СЧЁТЧИК */
 
 function updateCounter() {
-
   document.getElementById("counter").textContent =
     "Выполнено: " + completed.length + " / 31 ✨";
-
 }
 
 updateCounter();
 
-/* Обратный отсчёт до Нового года */
+/* ТАЙМЕР ДО НОВОГО ГОДА */
 
 function updateTimer() {
 
@@ -775,17 +857,15 @@ function updateTimer() {
 }
 
 updateTimer();
-
 setInterval(updateTimer, 1000);
 
-/* Падающий снег */
+/* ПАДАЮЩИЙ СНЕГ */
 
 for (let i = 0; i < 65; i++) {
 
   const snow = document.createElement("div");
 
   snow.className = "falling-snow";
-
   snow.textContent = "❄";
 
   snow.style.left = Math.random() * 100 + "vw";
@@ -800,7 +880,6 @@ for (let i = 0; i < 65; i++) {
     (9 + Math.random() * 15) + "px";
 
   document.body.appendChild(snow);
-
 }
 
 </script>
